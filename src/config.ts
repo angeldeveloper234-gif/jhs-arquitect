@@ -279,7 +279,7 @@ export const config = {
                 title: "Maximizando la luz natural: Claves de diseño pasivo",
                 excerpt: "Estrategias arquitectónicas para reducir el consumo energético a través de la iluminación.",
                 date: "28 Mar, 2024",
-                image: "https://images.unsplash.com/photo-1518005020251-582c7897655d?q=80&w=800",
+                image: "https://lwbhsaaszlkvvxajfrzz.supabase.co/storage/v1/object/sign/Architect/house/house1.jpg?token=eyJraWQiOiJzdG9yYWdlLXVybC1zaWduaW5nLWtleV9kOGYzYzFjNC0xZWVmLTQ4ZDgtYWNjNy1hNDkxNGY2MTI0MzciLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJBcmNoaXRlY3QvaG91c2UvaG91c2UxLmpwZyIsImlhdCI6MTc3NjIxMzA0NSwiZXhwIjoxODA3NzQ5MDQ1fQ.5Q0kXvs7_mFUIBRQKxEUyQ3irqQ9fMS3dFpehop5NUA",
                 author: "Arq. Julian H. Soler"
             }
         ],
