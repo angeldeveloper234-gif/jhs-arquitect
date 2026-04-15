@@ -1,75 +1,108 @@
-import { motion } from "framer-motion";
-import { config } from "@/config";
+import React from 'react';
+import { motion } from 'framer-motion';
+import { config } from '@/config';
 
-interface HeroProps {
-    dynamic_city?: string;
-    pain_point_headline?: string;
-}
+export const Hero = () => {
+  const { branding, dynamicContent } = config;
+  const { section_details } = dynamicContent;
+  const { Hero: heroData } = section_details;
 
-export function Hero({ dynamic_city, pain_point_headline }: HeroProps) {
-    const { dynamicContent, branding } = config;
-    const city = dynamic_city || dynamicContent.city;
+  return (
+    <section className="relative min-h-[100vh] flex items-center justify-center overflow-hidden bg-black selection-primary">
+      {/* Dynamic Background Image - High-end Modern Home */}
+      <div className="absolute inset-0 z-0">
+        <motion.div 
+            initial={{ scale: 1.1, opacity: 0 }}
+            animate={{ scale: 1, opacity: 0.6 }}
+            transition={{ duration: 2, ease: "easeOut" }}
+            className="w-full h-full"
+        >
+            <img 
+                src="/images/modern-house.jpg" 
+                alt="Modern Architecture" 
+                className="w-full h-full object-cover"
+            />
+        </motion.div>
+        
+        {/* Fine Architectural Grid Overlay */}
+        <div className="absolute inset-0 arch-grid pointer-events-none opacity-40" />
 
-    return (
-        <section className="relative h-screen w-full flex items-center justify-center overflow-hidden bg-[#111111] selection:bg-white selection:text-black">
-            {/* Background Image - Inmersive & Full Screen */}
-            <div className="absolute inset-0 z-0">
-                <motion.img
-                    initial={{ scale: 1.1 }}
-                    animate={{ scale: 1 }}
-                    transition={{ duration: 10, ease: "linear" }}
-                    src={config.dynamicContent.section_details?.Hero?.background_concept || "https://images.unsplash.com/photo-1487958449943-2429e8be8625?q=80&w=2000&auto=format&fit=crop"}
-                    alt="High-end Architecture"
-                    className="w-full h-full object-cover grayscale brightness-50"
-                />
-                <div className="absolute inset-0 bg-gradient-to-b from-[#111111]/40 via-transparent to-[#111111]" />
-            </div>
+        {/* Cinematic Gradient Vignette */}
+        <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-transparent to-black/80 md:block hidden" />
+      </div>
 
-            <div className="container mx-auto px-6 relative z-10 flex flex-col items-center justify-center">
-                <motion.div
-                    initial={{ opacity: 0, y: 30 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 1.5, ease: [0.16, 1, 0.3, 1] }}
-                    className="w-full text-center"
-                >
-                    <h1 className="text-5xl sm:text-7xl md:text-[11vw] font-display font-black text-white mb-8 leading-[0.75] tracking-tighter uppercase break-words hover:text-primary transition-all duration-1000 cursor-default">
-                        {branding.name}
-                    </h1>
-                    
-                    <div className="flex flex-col items-center">
-                        <motion.div 
-                            initial={{ width: 0 }}
-                            animate={{ width: "128px" }}
-                            transition={{ delay: 1, duration: 2 }}
-                            className="h-[4px] bg-primary mb-12"
-                        ></motion.div>
-                        <p className="text-xs md:text-sm font-mono text-white/90 uppercase tracking-[0.8em] font-black">
-                            {branding.trade} — {city}
-                        </p>
-                    </div>
-                </motion.div>
-            </div>
+      <div className="container mx-auto px-6 relative z-10 pt-40 pb-60">
+        <div className="max-w-6xl mx-auto text-center md:text-left">
+          {/* Micro-text - Buenos Aires Location */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.5, duration: 1 }}
+            className="flex items-center justify-center md:justify-start gap-4 mb-10"
+          >
+            <span className="w-8 h-px bg-primary block" />
+            <span className="text-white font-mono text-[10px] uppercase tracking-[0.6em] font-bold">
+                SEDE CENTRAL — BUENOS AIRES
+            </span>
+          </motion.div>
 
-            {/* Scroll Indicator */}
-            <motion.div 
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 2 }}
-                className="absolute bottom-12 left-1/2 -translate-x-1/2 flex flex-col items-center gap-4"
+          <motion.h1
+            initial={{ opacity: 0, x: -50 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 1.2, ease: "easeOut", delay: 0.2 }}
+            className="text-white leading-[0.85] uppercase mb-16 tracking-tighter"
+          >
+            <span className="text-huge-clamped block font-stardom">
+                Proyectamos <br /> tu <span className="text-primary italic font-bold">Futuro.</span>
+            </span>
+            <span className="text-[clamp(1.5rem,4vw,4rem)] block mt-4 font-sans font-light tracking-[0.2em] italic opacity-80 decoration-primary/30">
+                Construimos tu realidad.
+            </span>
+          </motion.h1>
+
+          <motion.p
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.8, duration: 1 }}
+            className="text-zinc-400 font-sans font-light text-sub-clamped max-w-xl mb-20 leading-relaxed italic mx-auto md:mx-0"
+          >
+            En JHS Arquitectos fusionamos diseño innovador, funcionalidad y vanguardia para crear espacios que inspiran tu día a día.
+          </motion.p>
+
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 1, duration: 1 }}
+            className="flex flex-col sm:flex-row items-center gap-10"
+          >
+            <a 
+              href="#projects" 
+              className="group relative px-12 py-6 bg-primary text-black font-sans text-[10px] uppercase tracking-[0.4em] font-black hover:bg-white transition-all transform hover:-translate-y-1 block w-full sm:w-auto text-center"
             >
-                <span className="text-[10px] font-mono text-white/30 uppercase tracking-[0.3em]">SCROLL</span>
-                <div className="w-[1px] h-12 bg-gradient-to-b from-white/40 to-transparent" />
-            </motion.div>
+              Ver Nuestros Proyectos
+              <span className="absolute inset-0 border border-primary translate-x-2 translate-y-2 group-hover:translate-x-0 group-hover:translate-y-0 transition-transform -z-10" />
+            </a>
+            <a 
+              href="#contact" 
+              className="text-white font-mono text-[10px] uppercase tracking-[0.5em] hover:text-primary transition-colors flex items-center gap-4 group"
+            >
+              Agendar Asesoría
+              <span className="w-12 h-px bg-white/20 group-hover:w-20 group-hover:bg-primary transition-all duration-700" />
+            </a>
+          </motion.div>
+        </div>
+      </div>
 
-            {/* Technical Decor */}
-            <div className="absolute top-32 right-10 hidden md:block text-right">
-                <p className="text-[10px] font-mono text-zinc-600 uppercase tracking-widest">
-                    ESTUDIO: {branding.name}
-                </p>
-                <p className="text-[10px] font-mono text-zinc-600 uppercase tracking-widest">
-                    LOC: {city.toUpperCase()}
-                </p>
-            </div>
-        </section>
-    );
-}
+      {/* Floating Scroll Indicator */}
+      <motion.div 
+        animate={{ y: [0, 10, 0] }}
+        transition={{ duration: 3, repeat: Infinity }}
+        className="absolute bottom-16 left-1/2 -translate-x-1/2 flex flex-col items-center gap-4 opacity-50"
+      >
+        <div className="w-px h-16 bg-gradient-to-t from-primary via-white/10 to-transparent" />
+        <span className="text-[8px] font-mono uppercase tracking-[0.5em] text-white rotate-90 origin-left mt-8">Scroll</span>
+      </motion.div>
+    </section>
+  );
+};

@@ -30,7 +30,7 @@ export function CTA() {
                         </div>
                     </div>
 
-                    <h2 className="text-5xl md:text-9xl font-display mb-12 leading-[0.85] tracking-tighter uppercase">
+                    <h2 className="text-5xl md:text-9xl font-stardom mb-12 leading-[0.85] tracking-tighter uppercase">
                         ¿LISTO PARA UN TRABAJO{" "}
                         <br />
                         <span className="text-primary italic">BIEN HECHO?</span>
@@ -66,7 +66,7 @@ export function CTA() {
                             size="lg"
                             variant="outline"
                             className="h-24 px-12 rounded-none border-white/10 text-white hover:bg-white hover:text-black text-xs tracking-[0.4em] uppercase font-black transition-all duration-700 w-full md:w-auto"
-                            onClick={() => window.location.href = `https://wa.me/${config.demoUser.whatsapp.replace('+', '')}`}
+                            onClick={() => window.location.href = `https://wa.me/${config.branding.whatsapp.replace('+', '')}`}
                         >
                             WhatsApp Directo
                         </Button>

@@ -43,7 +43,7 @@ export function BentoGrid() {
                     viewport={{ once: true }}
                     className="text-center mb-16"
                 >
-                    <h2 className="text-3xl md:text-5xl font-display font-bold mb-4 text-white tracking-tight">
+                    <h2 className="text-3xl md:text-5xl font-stardom font-bold mb-4 text-white tracking-tight">
                         Estándares de Excelencia
                     </h2>
                     <p className="text-zinc-500 max-w-2xl mx-auto">

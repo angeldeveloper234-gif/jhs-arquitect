@@ -31,10 +31,10 @@ export function Stats() {
                                 {item.label}
                             </p>
                             <div className="flex items-end gap-1">
-                                <span className="text-6xl md:text-8xl font-display font-bold tabular-nums tracking-tight text-white">
+                                <span className="text-6xl md:text-8xl font-stardom font-bold tabular-nums tracking-tight text-white">
                                     {item.value}
                                 </span>
-                                <span className="text-4xl md:text-5xl font-display font-bold text-[#F59E0B] mb-2">
+                                <span className="text-4xl md:text-5xl font-stardom font-bold text-[#F59E0B] mb-2">
                                     {item.suffix}
                                 </span>
                             </div>

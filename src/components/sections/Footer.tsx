@@ -3,75 +3,94 @@ import { Link } from "react-router-dom";
 import { config } from "@/config";
 
 export function Footer() {
-    const { branding, demoUser } = config;
+    const { branding } = config;
 
     return (
-        <footer className="bg-[#0A0909] text-white pt-32 pb-12 border-t border-white/5 overflow-hidden">
+        <footer className="bg-[#050505] text-white pt-40 pb-16 border-t border-white/5 overflow-hidden selection:bg-primary selection:text-black">
             <div className="container mx-auto px-6">
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 mb-32">
-                    {/* Left: Huge CTA */}
-                    <div>
-                        <motion.a 
-                            href={`https://wa.me/${demoUser.whatsapp.replace('+', '')}`}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            initial={{ opacity: 0, x: -20 }}
-                            whileInView={{ opacity: 1, x: 0 }}
-                            viewport={{ once: true }}
-                            className="group"
-                        >
-                            <span className="text-xs font-mono text-zinc-500 uppercase tracking-widest block mb-6 group-hover:text-primary transition-colors">¿TIENES UN PROYECTO?</span>
-                            <h2 className="text-5xl md:text-8xl font-display leading-[0.8] tracking-tighter uppercase group-hover:text-primary transition-all duration-700">
-                                INICIEMOS <br />
-                                UN PROYECTO <span className="text-white/20 italic group-hover:text-primary/40 group-hover:translate-x-4 inline-block transition-all italic">→</span>
-                            </h2>
-                        </motion.a>
+                {/* CTA Flotante Final */}
+                <div className="mb-40 flex justify-center">
+                    <motion.a 
+                        href="#apply"
+                        initial={{ opacity: 0, y: 20 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true }}
+                        className="group text-center"
+                    >
+                        <span className="text-zinc-600 font-mono text-[10px] tracking-[0.5em] uppercase mb-10 block group-hover:text-primary transition-colors">¿Listo para dar el primer paso?</span>
+                        <h2 className="text-5xl md:text-[120px] font-stardom text-white leading-none tracking-tighter uppercase group-hover:italic transition-all duration-1000">
+                            Iniciar mi <span className="text-primary italic font-bold">Proyecto.</span>
+                        </h2>
+                    </motion.a>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-16 mb-40 border-t border-white/5 pt-24">
+                    {/* Columna 1: Branding */}
+                    <div className="space-y-8">
+                        <Link to="/" className="block">
+                            <img 
+                                src="/images/favicon.jhs.png" 
+                                alt={branding.name}
+                                className="h-12 w-auto object-contain"
+                            />
+                        </Link>
+                        <p className="text-zinc-500 font-sans font-light text-sm leading-relaxed max-w-xs uppercase tracking-widest italic">
+                            "{branding.slogan}"
+                        </p>
                     </div>
 
-                    {/* Right: Links & Info */}
-                    <div className="grid grid-cols-2 md:grid-cols-3 gap-12">
-                        <div className="space-y-6">
-                            <span className="text-[10px] font-mono text-zinc-600 uppercase tracking-widest block">MENÚ</span>
-                            <ul className="space-y-4">
-                                <li><Link to="/" className="text-sm font-light hover:text-zinc-400 transition-colors">HOME</Link></li>
-                                <li><Link to="/projects" className="text-sm font-light hover:text-zinc-400 transition-colors">PROYECTOS</Link></li>
-                                <li><Link to="/about" className="text-sm font-light hover:text-zinc-400 transition-colors">ESTUDIO</Link></li>
-                                <li><Link to="/services" className="text-sm font-light hover:text-zinc-400 transition-colors">SERVICIOS</Link></li>
-                                <li><Link to="/contact" className="text-sm font-light hover:text-zinc-400 transition-colors">CONTACTO</Link></li>
-                            </ul>
+                    {/* Columna 2: Navegación */}
+                    <div className="space-y-10">
+                        <span className="text-[10px] font-mono text-zinc-600 uppercase tracking-[0.5em] block font-bold">Navegación</span>
+                        <ul className="space-y-6">
+                            {config.navigation.slice(0, 5).map(link => (
+                                <li key={link.href}>
+                                    <Link to={link.href} className="text-xs font-mono text-white/40 hover:text-primary hover:tracking-widest transition-all uppercase tracking-widest leading-none">
+                                        {link.label}
+                                    </Link>
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+
+                    {/* Columna 3: Contacto (NAP) */}
+                    <div className="space-y-10">
+                        <span className="text-[10px] font-mono text-zinc-600 uppercase tracking-[0.5em] block font-bold">Contacto</span>
+                        <div className="space-y-8 font-mono text-xs text-white/40 tracking-widest leading-loose uppercase">
+                            <p>
+                                Av. del Libertador 4500<br/>
+                                Palermo, Buenos Aires, AR
+                            </p>
+                            <a href={`mailto:${branding.email}`} className="block hover:text-white transition-colors">
+                                {branding.email}
+                            </a>
+                            <p className="hover:text-white transition-colors">{branding.phone}</p>
                         </div>
-                        <div className="space-y-6">
-                            <span className="text-[10px] font-mono text-zinc-600 uppercase tracking-widest block">SOCIAL</span>
-                            <ul className="space-y-4">
-                                <li><a href="#" className="text-sm font-light hover:text-zinc-400 transition-colors">INSTAGRAM</a></li>
-                                <li><a href="#" className="text-sm font-light hover:text-zinc-400 transition-colors">LINKEDIN</a></li>
-                                <li><a href="#" className="text-sm font-light hover:text-zinc-400 transition-colors">BEHANCE</a></li>
-                            </ul>
-                        </div>
-                        <div className="space-y-6 col-span-2 md:col-span-1">
-                            <span className="text-[10px] font-mono text-zinc-600 uppercase tracking-widest block">CONTACTO</span>
-                            <div className="space-y-4">
-                                <p className="text-sm font-light text-zinc-400 leading-relaxed uppercase">
-                                    {config.dynamicContent.city}<br />
-                                    {config.dynamicContent.localAnchor}
-                                </p>
-                                <a href={`mailto:${demoUser.email}`} className="text-sm font-light block hover:text-zinc-400 transition-colors underline decoration-white/20">
-                                    {demoUser.email}
-                                </a>
-                            </div>
-                        </div>
+                    </div>
+
+                    {/* Columna 4: Social */}
+                    <div className="space-y-10">
+                        <span className="text-[10px] font-mono text-zinc-600 uppercase tracking-[0.5em] block font-bold">Social</span>
+                        <ul className="space-y-6">
+                            {["Instagram", "LinkedIn", "Behance", "ArchDaily"].map(platform => (
+                                <li key={platform}>
+                                    <a href="#" className="text-xs font-mono text-white/40 hover:text-primary hover:tracking-widest transition-all uppercase tracking-widest leading-none">
+                                        {platform}
+                                    </a>
+                                </li>
+                            ))}
+                        </ul>
                     </div>
                 </div>
 
-                <div className="flex flex-col md:flex-row justify-between items-end border-t border-white/5 pt-12">
-                    <div className="mb-8 md:mb-0">
-                        <p className="text-zinc-700 text-[10px] uppercase tracking-[0.3em] font-mono">
-                            © {new Date().getFullYear()} {branding.name}. ARCHITECTURAL STUDIO.
-                        </p>
-                    </div>
-                    <div className="flex gap-8">
-                        <a href="/privacy" className="text-zinc-700 hover:text-white text-[10px] uppercase tracking-widest transition-colors font-mono">PRIVACY</a>
-                        <a href="/terms" className="text-zinc-700 hover:text-white text-[10px] uppercase tracking-widest transition-colors font-mono">TERMS</a>
+                {/* Línea Final */}
+                <div className="flex flex-col md:flex-row justify-between items-center gap-8 border-t border-white/5 pt-16">
+                    <p className="text-zinc-800 text-[9px] font-mono uppercase tracking-[0.4em]">
+                        © 2026 JHS ARQUITECTOS. ARCHITECTURAL STUDIO.
+                    </p>
+                    <div className="flex gap-12">
+                        <a href="#" className="text-zinc-800 hover:text-white text-[9px] font-mono uppercase tracking-[0.4em] transition-colors">Políticas de Privacidad</a>
+                        <a href="#" className="text-zinc-800 hover:text-white text-[9px] font-mono uppercase tracking-[0.4em] transition-colors">Términos Legales</a>
                     </div>
                 </div>
             </div>

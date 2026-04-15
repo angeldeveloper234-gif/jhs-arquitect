@@ -35,7 +35,7 @@ export function FAQ() {
                     <p className="text-[#F59E0B] font-sans text-xs tracking-[0.4em] uppercase font-black mb-4">
                         Despeja tus dudas
                     </p>
-                    <h2 className="text-4xl md:text-6xl font-display tracking-widest uppercase">
+                    <h2 className="text-4xl md:text-6xl font-stardom tracking-widest uppercase">
                         Preguntas <span className="text-[#F59E0B]">Frecuentes</span>
                     </h2>
                 </div>

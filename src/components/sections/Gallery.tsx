@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 import { config } from "@/config";
 
 export function Gallery() {
-    const { gallery } = config;
+    const { projects } = config;
 
     return (
         <section id="gallery" className="py-32 bg-[#0A0909] relative overflow-hidden">
@@ -11,13 +11,13 @@ export function Gallery() {
                     <p className="text-[#F59E0B] font-sans text-xs tracking-[0.4em] uppercase font-black mb-4">
                         Nuestro Portafolio
                     </p>
-                    <h2 className="text-4xl md:text-6xl font-display text-white tracking-widest uppercase">
+                    <h2 className="text-4xl md:text-6xl font-stardom text-white tracking-widest uppercase">
                         PROYECTOS <span className="text-[#F59E0B]">RECIENTES</span>
                     </h2>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-                    {gallery.map((item, i) => (
+                    {projects.slice(0, 8).map((item, i) => (
                         <motion.div
                             key={i}
                             initial={{ opacity: 0, scale: 0.95 }}
@@ -37,7 +37,7 @@ export function Gallery() {
                                 <span className="text-[#F59E0B] text-[10px] uppercase tracking-[0.3em] font-black mb-2">
                                     {item.category}
                                 </span>
-                                <h4 className="text-white font-display text-2xl tracking-widest uppercase">
+                                <h4 className="text-white font-stardom text-2xl tracking-widest uppercase">
                                     {item.title}
                                 </h4>
                             </div>

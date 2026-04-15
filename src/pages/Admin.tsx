@@ -22,7 +22,7 @@ export function Admin() {
         <section className="pt-32 pb-24 relative z-10 min-h-screen">
             <div className="container mx-auto px-4 max-w-3xl">
                 <div className="bg-primary/5 border border-primary/20 rounded-2xl p-8 backdrop-blur-sm">
-                    <h1 className="text-3xl font-display font-bold text-white mb-2">
+                    <h1 className="text-3xl font-stardom font-bold text-white mb-2">
                         Panel de Administración
                     </h1>
                     <p className="text-gray-400 mb-8 font-light">

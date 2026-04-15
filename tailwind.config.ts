@@ -8,28 +8,37 @@ const config: Config = {
     theme: {
         extend: {
             colors: {
-                background: "#111111",
-                foreground: "#F5F5F5",
+                background: "#080808",
+                foreground: "#FAFAFA",
                 primary: {
-                    DEFAULT: "#CBB37E",
+                    DEFAULT: "#D4AF37", // Metallic gold
                     foreground: "#000000",
                 },
-                secondary: {
-                    DEFAULT: "#333333",
-                    foreground: "#FFFFFF",
+                luxury: {
+                    50: "#FDFBF7",
+                    100: "#F7F2E9",
+                    200: "#EBE0CD",
+                    300: "#DECDB1",
+                    400: "#C4A67B",
+                    500: "#A9844B",
+                    600: "#8B6533",
+                    700: "#6A4A28",
+                    800: "#49311D",
+                    900: "#2B1D12",
                 },
                 accent: {
-                    DEFAULT: "#F5F5F5",
+                    DEFAULT: "#D4AF37",
                 },
-                border: "rgba(255,255,255,0.1)",
+                border: "rgba(255,255,255,0.08)",
             },
             fontFamily: {
-                sans: ["Outfit", "sans-serif"],
-                display: ["Syne", "sans-serif"],
+                sans: ["Inter", "sans-serif"],
+                display: ["Bodoni Moda", "serif"],
+                stardom: ["Stardom", "sans-serif"],
                 mono: ["JetBrains Mono", "monospace"],
             },
             backgroundImage: {
-                'blueprint-grid': "linear-gradient(to right, #222 1px, transparent 1px), linear-gradient(to bottom, #222 1px, transparent 1px)",
+                'blueprint-grid': "linear-gradient(to right, #111 1px, transparent 1px), linear-gradient(to bottom, #111 1px, transparent 1px)",
             }
         },
     },

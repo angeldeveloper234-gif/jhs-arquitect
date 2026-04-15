@@ -14,7 +14,7 @@ export function Products() {
                         <p className="text-[#F59E0B] font-sans text-xs tracking-[0.4em] uppercase font-black mb-4">
                             Suministros y Materiales
                         </p>
-                        <h2 className="text-4xl md:text-6xl font-display text-white tracking-widest uppercase mb-0">
+                        <h2 className="text-4xl md:text-6xl font-stardom text-white tracking-widest uppercase mb-0">
                             PRODUCTOS <span className="text-[#F59E0B]">DISPONIBLES</span>
                         </h2>
                     </div>
@@ -39,13 +39,13 @@ export function Products() {
                                     alt={product.name}
                                     className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                                 />
-                                <div className="absolute top-6 left-6 bg-[#F59E0B] text-white font-display text-xl px-4 py-1 tracking-widest">
+                                <div className="absolute top-6 left-6 bg-[#F59E0B] text-white font-stardom text-xl px-4 py-1 tracking-widest">
                                     {product.price}
                                 </div>
                             </div>
 
                             <div className="p-8 flex flex-col flex-1">
-                                <h4 className="text-white font-display text-2xl tracking-widest uppercase mb-3">
+                                <h4 className="text-white font-stardom text-2xl tracking-widest uppercase mb-3">
                                     {product.name}
                                 </h4>
                                 <p className="text-zinc-500 font-sans text-sm font-light mb-8 flex-1">
@@ -54,7 +54,7 @@ export function Products() {
                                 
                                 <Button 
                                     className="w-full bg-white/5 hover:bg-[#F59E0B] text-white hover:text-black transition-all duration-500 rounded-none h-14 tracking-[0.2em] font-black text-[10px] uppercase"
-                                    onClick={() => window.location.href = `https://wa.me/${config.demoUser.whatsapp.replace('+', '')}?text=Hola, me interesa el servicio: ${product.name}`}
+                                    onClick={() => window.location.href = `https://wa.me/${config.branding.whatsapp.replace('+', '')}?text=Hola, me interesa el servicio: ${product.name}`}
                                 >
                                     Consultar por WhatsApp <ShoppingCart className="ml-2 w-4 h-4" />
                                 </Button>

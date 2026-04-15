@@ -16,7 +16,7 @@ const schema = z.object({
 type FormData = z.infer<typeof schema>;
 
 export function Contact() {
-    const { dynamicContent, demoUser, services } = config;
+    const { dynamicContent, branding, services } = config;
     const { city, localAnchor } = dynamicContent;
 
     const { register, handleSubmit, formState: { errors, isSubmitting }, reset } = useForm<FormData>({
@@ -25,7 +25,7 @@ export function Contact() {
 
     const onSubmit = async (data: FormData) => {
         const text = `Hola, mi nombre es ${data.name}. Me interesa el servicio de ${data.service}. Mensaje: ${data.message}`;
-        const url = `https://wa.me/${demoUser.whatsapp.replace('+', '')}?text=${encodeURIComponent(text)}`;
+        const url = `https://wa.me/${branding.whatsapp.replace('+', '')}?text=${encodeURIComponent(text)}`;
         window.open(url, '_blank');
         reset();
     };
@@ -40,7 +40,7 @@ export function Contact() {
                         <p className="text-primary font-mono text-xs tracking-[0.5em] uppercase font-black mb-8">
                             CONTACTO DIRECTO
                         </p>
-                        <h2 className="text-5xl md:text-8xl font-display text-white mb-12 tracking-tighter leading-[0.85] uppercase">
+                        <h2 className="text-5xl md:text-8xl font-stardom text-white mb-12 tracking-tighter leading-[0.85] uppercase">
                             COTIZACIÓN <br />
                             <span className="text-primary italic">SIN COSTO</span>
                         </h2>
@@ -61,7 +61,7 @@ export function Contact() {
                                 </div>
                                 <div>
                                     <h4 className="text-white font-mono uppercase tracking-widest text-[10px] mb-2 font-black">WhatsApp</h4>
-                                    <p className="text-zinc-400 text-lg font-display tracking-widest leading-none">{demoUser.whatsapp}</p>
+                                    <p className="text-zinc-400 text-lg font-stardom tracking-widest leading-none">{branding.whatsapp}</p>
                                 </div>
                             </div>
                             <div className="flex items-start gap-6">

@@ -20,7 +20,7 @@ export function RoadmapBlock({ step, title, desc, index }: RoadmapBlockProps) {
             
             <div className="flex flex-col gap-2">
                 <span className="text-xs font-mono text-primary font-black tracking-widest">PHASE {step}</span>
-                <h3 className="text-xl font-display text-white uppercase tracking-widest group-hover:translate-x-4 transition-transform duration-500">{title}</h3>
+                <h3 className="text-xl font-stardom text-white uppercase tracking-widest group-hover:translate-x-4 transition-transform duration-500">{title}</h3>
                 <p className="text-zinc-500 text-sm font-light max-w-sm leading-relaxed">
                     {desc}
                 </p>
