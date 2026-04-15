@@ -11,6 +11,9 @@ export const config = {
         cta_text: "APLICA AHORA",
         cta_link: "/contact",
     },
+    demoUser: {
+        whatsapp: "+541112345678"
+    },
     navigation: [
         { label: "INICIO", href: "/" },
         { label: "ESTUDIO", href: "/about" },

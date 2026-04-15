@@ -37,7 +37,7 @@ export function Contact() {
   useEffect(() => {
     (async function () {
       const cal = await getCalApi({"namespace":"30min"});
-      cal("ui", {"theme":"dark","cssVarsPerTheme":{"dark":{"cal-brand":"#d4af37"}},"hideEventTypeDetails":false,"layout":"month_view"});
+      cal("ui", {"theme":"dark","cssVarsPerTheme":{"dark":{"cal-brand":"#d4af37"},"light":{"cal-brand":"#d4af37"}},"hideEventTypeDetails":false,"layout":"month_view"});
     })();
   }, []);
 
